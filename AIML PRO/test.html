@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fluency Test — English Improvement</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f0f4f9 50%, #c9e7fa 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/hexellence.png');
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      background: #4f8cff;
+      color: #fff;
+      padding: 30px 0 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 32px;
+      background: #fff;
+      color: #4f8cff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+      transition: background 0.2s, color 0.2s;
+      z-index: 2;
+    }
+    .back-btn:hover {
+      background: #4f8cff;
+      color: #fff;
+    }
+    main.container {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 32px 20px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      background: #f7faff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.06);
+      padding: 26px 20px 20px 20px;
+      margin-bottom: 32px;
+      animation: fadeIn 1s;
+    }
+    h2 {
+      color: #4f8cff;
+      margin-top: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    label {
+      display: block;
+      margin-bottom: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #b5c9f7;
+      font-size: 1rem;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      background: #fff;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    select:focus, textarea:focus {
+      border: 1.5px solid #4f8cff;
+      outline: none;
+    }
+    .controls {
+      text-align: right;
+      margin-top: 10px;
+    }
+    button {
+      background: #4f8cff;
+      color: #fff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      margin-left: 8px;
+      margin-top: 8px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+    }
+    button:hover {
+      background: #356ac3;
+    }
+    .timer {
+      font-size: 1.2rem;
+      color: #4f8cff;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .big {
+      font-size: 1.1rem;
+      color: #222;
+      margin-bottom: 10px;
+    }
+    #testPromptHeading i {
+      color: #4f8cff;
+    }
+    #testResult {
+      text-align: center;
+    }
+    #testReport {
+      background: #e0e7ff;
+      border-radius: 10px;
+      padding: 18px 14px;
+      margin: 18px 0;
+      color: #222;
+      font-size: 1.08rem;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+      main.container {
+        padding: 14px 2vw;
+      }
+      .card {
+        padding: 14px 6px 12px 6px;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-microphone"></i> Fluency Test</h1>
+    <a href="index.html" class="back-btn">← Back</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2><i class="fas fa-info-circle"></i> Test Overview</h2>
+      <p>This quick test evaluates clarity, vocabulary, and sentence variety.</p>
+      <label>Test length:
+        <select id="testLength">
+          <option value="3">3 prompts</option>
+          <option value="5" selected>5 prompts</option>
+          <option value="7">7 prompts</option>
+        </select>
+      </label>
+      <div class="controls">
+        <button id="testStartBtn"><i class="fas fa-play"></i> Start Test</button>
+      </div>
+    </section>
+
+    <section class="card" id="testPanel" style="display:none;">
+      <h2 id="testPromptHeading"><i class="fas fa-question-circle"></i> Prompt 1</h2>
+      <p id="testPromptText" class="big"></p>
+      <div id="testTimer" class="timer"><i class="fas fa-clock"></i> 00:00</div>
+      <textarea id="testAnswer" rows="6" placeholder="Type your answer here..."></textarea>
+      <div class="controls">
+        <button id="testNextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button id="testFinishBtn"><i class="fas fa-flag-checkered"></i> Finish Test</button>
+      </div>
+    </section>
+
+    <section class="card" id="testResult" style="display:none;">
+      <h2><i class="fas fa-chart-line"></i> Test Results</h2>
+      <div id="testReport"></div>
+      <button onclick="location='index.html'"><i class="fas fa-home"></i> Back to Dashboard</button>
+    </section>
+  </main>
+
+  <script

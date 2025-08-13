@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Improvement Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Add Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <!-- Add Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(120deg, #f0f4f9 0%, #e0e7ff 100%);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4f8cff;
+            color: #fff;
+            padding: 30px 0 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 18px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+        nav a:hover {
+            color: #ffd700;
+        }
+        nav a::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            transition: width .3s;
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        main {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(79,140,255,0.08);
+            padding: 32px 28px;
+        }
+        .welcome {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .welcome h2 {
+            font-size: 2rem;
+            color: #4f8cff;
+            margin-bottom: 10px;
+        }
+        .welcome p {
+            font-size: 1.1rem;
+            color: #333;
+        }
+        .notifications {
+            margin-top: 20px;
+        }
+        .notifications h3 {
+            color: #4f8cff;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        #notificationList {
+            list-style: none;
+            padding: 0;
+        }
+        #notificationList li {
+            background: #e0e7ff;
+            color: #333;
+            margin-bottom: 10px;
+            padding: 12px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(79,140,255,0.05);
+        }
+        #notificationList li i {
+            margin-right: 10px;
+            color: #4f8cff;
+        }
+        /* Add a simple fade-in animation */
+        .fade-in {
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            main {
+                padding: 16px 6px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-language"></i> English Improvement Platform</h1>
+        <nav>
+            <a href="improve.html"><i class="fas fa-pen-nib"></i> Improve Paragraph</a>
+            <a href="mock-interview.html"><i class="fas fa-comments"></i> Mock Interview</a>
+            <a href="email-practice.html"><i class="fas fa-envelope"></i> Email Practice</a>
+            <a href="test.html"><i class="fas fa-microphone"></i> Fluency Test</a>
+        </nav>
+    </header>
+
+    <main class="fade-in">
+        <section class="welcome">
+            <h2>Welcome!</h2>
+            <p>Enhance your English skills with <span style="color:#4f8cff;font-weight:600;">AI feedback</span>, <span style="color:#4f8cff;font-weight:600;">mock interviews</span>, and more.</p>
+        </section>
+
+        <section class="notifications">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <ul id="notificationList">
+                <li class="fade-in"><i class="fas fa-star"></i> Try our new AI-powered paragraph improvement tool!</li>
+                <li class="fade-in"><i class="fas fa-calendar-alt"></i> Book your next mock interview session today.</li>
+                <li class="fade-in"><i class="fas fa-envelope-open-text"></i> Practice writing professional emails with instant feedback.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

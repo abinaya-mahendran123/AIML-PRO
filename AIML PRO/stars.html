@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Stars — English Improvement</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f0f4f9 50%, #c9e7fa 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      opacity: 0.09;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      background: #4f8cff;
+      color: #fff;
+      padding: 30px 0 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 32px;
+      background: #fff;
+      color: #4f8cff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+      transition: background 0.2s, color 0.2s;
+      z-index: 2;
+    }
+    .back-btn:hover {
+      background: #4f8cff;
+      color: #fff;
+    }
+    main.container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 32px 20px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .stars-section {
+      margin: 30px 0 20px 0;
+    }
+    .star-count {
+      font-size: 2.5rem;
+      color: #ffd700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .star-history {
+      margin-top: 24px;
+      background: #f7faff;
+      border-radius: 12px;
+      padding: 18px 10px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.06);
+      font-size: 1.05rem;
+      color: #333;
+    }
+    .streak {
+      color: #4f8cff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .star-btn {
+      background: #ffd700;
+      color: #222;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+      display: inline-block;
+    }
+    .star-btn:hover {
+      background: #ffe066;
+    }
+    @media (max-width: 600px) {
+      main.container {
+        padding: 14px 2vw;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+      .star-count {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-star"></i> Daily Stars</h1>
+    <a href="index.html" class="back-btn">← Back</a>
+  </header>
+
+  <main class="container">
+    <div class="stars-section">
+      <div class="star-count" id="starCount">
+        <span id="starIcons"></span>
+        <span id="starNumber"></span>
+      </div>
+      <div class="streak" id="streakInfo"></div>
+      <button class="star-btn" id="claimStarBtn"><i class="fas fa-gift"></i> Claim Today's Star</button>
+    </div>
+    <div class="star-history" id="starHistory">
+      <strong>History:</strong>
+      <ul id="historyList" style="list-style:none;padding-left:0;margin:10px 0 0 0;"></ul>
+    </div>
+  </main>
+
+  <script>
+    // LocalStorage keys
+    const STAR_KEY = "dailyStars";
+    const LAST_DATE_KEY = "lastStarDate";
+    const STREAK_KEY = "starStreak";
+    const HISTORY_KEY = "starHistory";
+
+    function getToday() {
+      const d = new Date();
+      return d.toISOString().slice(0,10);
+    }
+
+    function loadStars() {
+      return parseInt(localStorage.getItem(STAR_KEY) || "0");
+    }
+    function saveStars(n) {
+      localStorage.setItem(STAR_KEY, n);
+    }
+    function loadLastDate() {
+      return localStorage.getItem(LAST_DATE_KEY) || "";
+    }
+    function saveLastDate(date) {
+      localStorage.setItem(LAST_DATE_KEY, date);
+    }
+    function loadStreak() {
+      return parseInt(localStorage.getItem(STREAK_KEY) || "0");
+    }
+    function saveStreak(n) {
+      localStorage.setItem(STREAK_KEY, n);
+    }
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch { return []; }
+    }
+    function saveHistory(arr) {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+    }
+
+    function updateDisplay() {
+      const stars = loadStars();
+      const streak = loadStreak();
+      document.getElementById('starNumber').textContent = stars + " star" + (stars === 1 ? "" : "s");
+      document.getElementById('starIcons').innerHTML = "★".repeat(Math.min(stars, 10));
+      document.getElementById('streakInfo').textContent = streak > 1 ? `🔥 Streak: ${streak} days` : (streak === 1 ? "Keep it up! 🔥" : "");
+      // History
+      const history = loadHistory();
+      const list = document.getElementById('historyList');
+      list.innerHTML = "";
+      history.slice(-7).reverse().forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `⭐ ${item.date}: +1 star`;
+        list.appendChild(li);
+      });
+    }
+
+    function canClaimToday() {
+      return loadLastDate() !== getToday();
+    }
+
+    document.getElementById('claimStarBtn').onclick = function() {
+      if (!canClaimToday()) {
+        alert("You have already claimed today's star! Come back tomorrow.");
+        return;
+      }
+      let stars = loadStars();
+      let streak = loadStreak();
+      const lastDate = loadLastDate();
+      const today = getToday();
+      // Check streak
+      if (lastDate) {
+        const prev = new Date(lastDate);
+        const now = new Date(today);
+        const diff = (now - prev) / (1000*60*60*24);
+        if (diff === 1) {
+          streak += 1;
+        } else if (diff > 1) {
+          streak = 1;
+        }
+      } else {
+        streak = 1;
+      }
+      stars += 1;
+      saveStars(stars);
+      saveLastDate(today);
+      saveStreak(streak);
+      // Update history
+      const history = loadHistory();
+      history.push({date: today});
+      saveHistory(history);
+      updateDisplay();
+      alert("Congratulations! You earned a star for today!");
+    };
+
+    // On load
+    updateDisplay();
+    // Disable button if already claimed today
+    if (!canClaimToday()) {
+      document.getElementById('claimStarBtn').disabled = true;
+      document.getElementById('claimStarBtn').textContent = "Star Already Claimed Today";
+       }
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improve Paragraph</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #f0f4f9 0%, #e0e7ff 100%);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #4f8cff;
+            color: #fff;
+            padding: 24px 0 16px 0;
+            text-align: center;
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 28px;
+            background: #fff;
+            color: #4f8cff;
+            padding: 6px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+            transition: background 0.2s, color 0.2s;
+        }
+        .back-btn:hover {
+            background: #4f8cff;
+            color: #fff;
+        }
+        main {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(79,140,255,0.08);
+            padding: 32px 28px;
+        }
+        section {
+            margin-bottom: 32px;
+        }
+        h2 {
+            color: #4f8cff;
+            margin-bottom: 12px;
+        }
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+        button {
+            background: #4f8cff;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: #356ac3;
+        }
+        input[type="file"] {
+            margin-bottom: 10px;
+        }
+        #improvedOutput {
+            background: #e0e7ff;
+            color: #222;
+            font-size: 1.05rem;
+            margin-top: 8px;
+        }
+        #gradeFeedback {
+            color: #4f8cff;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            main {
+                padding: 16px 6px;
+            }
+            header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Paragraph Improvement</h1>
+        <a href="index.html" class="back-btn">← Back</a>
+    </header>
+
+    <main>
+        <section>
+            <h2>Type Your Paragraph</h2>
+            <textarea id="paragraphInput" placeholder="Enter your paragraph here..."></textarea>
+            <button onclick="improveText()">Improve</button>
+        </section>
+
+        <section>
+            <h2>Upload Image for OCR</h2>
+            <input type="file" id="imageUpload" accept="image/*">
+            <button onclick="extractText()">Extract & Improve</button>
+        </section>
+
+        <section>
+            <h2>Improved Version</h2>
+            <textarea id="improvedOutput" readonly></textarea>
+            <p id="gradeFeedback"></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script>
+    // Simple improvement: Capitalize first letter of each sentence
+    function improveText() {
+        const input = document.getElementById('paragraphInput').value;
+        if (!input.trim()) {
+            document.getElementById('improvedOutput').value = '';
+            document.getElementById('gradeFeedback').textContent = '';
+            return;
+        }
+        const improved = input.replace(/(?:^|[.!?]\s+)([a-z])/g, function(match) {
+            return match.toUpperCase();
+        });
+        document.getElementById('improvedOutput').value = improved;
+        document.getElementById('gradeFeedback').textContent = 'Improvement complete!';
+    }
+
+    // OCR extraction and improvement
+    function extractText() {
+        const fileInput = document.getElementById('imageUpload');
+        const file = fileInput.files[0];
+        if (!file) {
+            alert('Please select an image file.');
+            return;
+        }
+        document.getElementById('improvedOutput').value = 'Extracting text...';
+        document.getElementById('gradeFeedback').textContent = '';
+        Tesseract.recognize(
+            file,
+            'eng',
+            { logger: m => {} }
+        ).then(({ data: { text } }) => {
+            document.getElementById('paragraphInput').value = text.trim();
+            improveText();
+        }).catch(() => {
+            document.getElementById('improvedOutput').value = '';
+            document.getElementById('gradeFeedback').textContent = 'Could not extract text from image.';
+        });
+    }

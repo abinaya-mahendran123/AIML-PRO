@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Email Practice — English Improvement</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      /* Modern gradient background */
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f9 50%, #c9e7fa 100%);
+      /* Subtle pattern overlay */
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      background: #4f8cff;
+      color: #fff;
+      padding: 28px 0 18px 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 32px;
+      background: #fff;
+      color: #4f8cff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+      transition: background 0.2s, color 0.2s;
+    }
+    .back-btn:hover {
+      background: #4f8cff;
+      color: #fff;
+    }
+    main.container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 32px 20px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      background: #f7faff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.06);
+      padding: 24px 18px 18px 18px;
+      margin-bottom: 28px;
+    }
+    h2 {
+      color: #4f8cff;
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 12px;
+      color: #333;
+      font-weight: 500;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 7px;
+      border: 1px solid #b5c9f7;
+      font-size: 1rem;
+      margin-top: 4px;
+      margin-bottom: 8px;
+      background: #fff;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    input:focus, textarea:focus {
+      border: 1.5px solid #4f8cff;
+      outline: none;
+    }
+    .controls {
+      text-align: right;
+    }
+    button {
+      background: #4f8cff;
+      color: #fff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #356ac3;
+    }
+    #emailPreview {
+      animation: fadeIn 0.8s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+      main.container {
+        padding: 14px 2vw;
+      }
+      .card {
+        padding: 14px 6px 12px 6px;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Email Writing Practice</h1>
+    <a href="index.html" class="back-btn">← Back</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Write an Email</h2>
+      <label>To: <input id="emailTo" placeholder="recipient@example.com" /></label>
+      <label>Subject: <input id="emailSubject" placeholder="Subject" /></label>
+      <label>Body:
+        <textarea id="emailBody" rows="10" placeholder="Write your email here..."></textarea>
+      </label>
+      <div class="controls">
+        <button onclick="previewEmail()">Preview & Improve</button>
+      </div>
+    </section>
+
+    <section class="card" id="emailPreview" style="display:none;">
+      <h2>Improved Email</h2>
+      <div>
+        <strong>To:</strong> <span id="previewTo"></span><br />
+        <strong>Subject:</strong> <span id="previewSubject"></span>
+      </div>
+      <textarea id="previewBody" rows="8" readonly></textarea>
+      <p id="emailGrade"></p>
+      <div class="controls">
+        <button onclick="location='index.html'">Done</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

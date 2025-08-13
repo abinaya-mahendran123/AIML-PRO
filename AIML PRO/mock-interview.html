@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mock Interview — English Improvement</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts for better typography -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(120deg, #e0e7ff 0%, #f0f4f9 50%, #c9e7fa 100%);
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      background: #4f8cff;
+      color: #fff;
+      padding: 30px 0 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .back-btn {
+      position: absolute;
+      left: 20px;
+      top: 32px;
+      background: #fff;
+      color: #4f8cff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+      transition: background 0.2s, color 0.2s;
+      z-index: 2;
+    }
+    .back-btn:hover {
+      background: #4f8cff;
+      color: #fff;
+    }
+    main.container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 32px 20px;
+      background: rgba(255,255,255,0.97);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(79,140,255,0.10);
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      background: #f7faff;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.06);
+      padding: 26px 20px 20px 20px;
+      margin-bottom: 32px;
+      animation: fadeIn 1s;
+    }
+    h2 {
+      color: #4f8cff;
+      margin-top: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    label {
+      display: block;
+      margin-bottom: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+    select, textarea, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #b5c9f7;
+      font-size: 1rem;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      background: #fff;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    select:focus, textarea:focus, input:focus {
+      border: 1.5px solid #4f8cff;
+      outline: none;
+    }
+    .controls {
+      text-align: right;
+      margin-top: 10px;
+    }
+    button {
+      background: #4f8cff;
+      color: #fff;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      margin-left: 8px;
+      margin-top: 8px;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.08);
+    }
+    button:hover {
+      background: #356ac3;
+    }
+    .question {
+      background: #e0e7ff;
+      border-radius: 10px;
+      padding: 16px 14px;
+      margin: 18px 0 10px 0;
+      color: #222;
+      font-size: 1.08rem;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.05);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .question i {
+      color: #4f8cff;
+      font-size: 1.3em;
+      margin-top: 2px;
+    }
+    .answer-area {
+      margin-bottom: 10px;
+    }
+    .feedback {
+      background: #e6ffe6;
+      color: #1a7f37;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 1.05rem;
+      box-shadow: 0 2px 8px rgba(79,140,255,0.04);
+      display: none;
+    }
+    .progress-bar-bg {
+      background: #e0e7ff;
+      border-radius: 8px;
+      height: 12px;
+      width: 100%;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      background: #4f8cff;
+      height: 100%;
+      width: 0;
+      transition: width 0.4s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 700px) {
+      main.container {
+        padding: 14px 2vw;
+      }
+      .card {
+        padding: 14px 6px 12px 6px;
+      }
+      header h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i class="fas fa-user-tie"></i> Mock Interview</h1>
+    <a href="index.html" class="back-btn">← Back</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2><i class="fas fa-info-circle"></i> Interview Setup</h2>
+      <label>Choose Interview Type:
+        <select id="interviewType">
+          <option value="general">General</option>
+          <option value="technical">Technical</option>
+          <option value="hr">HR</option>
+        </select>
+      </label>
+      <label>Your Name:
+        <input id="candidateName" placeholder="Enter your name" />
+      </label>
+      <div class="controls">
+        <button id="startInterviewBtn"><i class="fas fa-play"></i> Start Interview</button>
+      </div>
+    </section>
+
+    <section class="card" id="interviewPanel" style="display:none;">
+      <div class="progress-bar-bg">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <h2><i class="fas fa-question-circle"></i> Question <span id="questionNumber">1</span></h2>
+      <div class="question"><i class="fas fa-comment-dots"></i> <span id="interviewQuestion"></span></div>
+      <div class="answer-area">
+        <textarea id="interviewAnswer" rows="5" placeholder="Type your answer here..."></textarea>
+      </div>
+      <div class="controls">
+        <button id="nextQuestionBtn"><i class="fas fa-arrow-right"></i> Next</button>
+        <button id="finishInterviewBtn"><i class="fas fa-flag-checkered"></i> Finish</button>
+      </div>
+      <div class="feedback" id="answerFeedback"></div>
+    </section>
+
+    <section class="card" id="interviewResult" style="display:none;">
+      <h2><i class="fas fa-chart-line"></i> Interview Summary</h2>
+      <div id="interviewSummary"></div>
+      <button onclick="location='index.html'"><i class="fas fa-home"></i> Back to Dashboard</button>
+    </section>
+  </main>
+
+  <script>
+    // Demo questions for each type
+    const questions = {
+      general: [
+        "Tell me about yourself.",
+        "What are your strengths and weaknesses?",
+        "Why do you want this job?",
+        "Describe a challenge you overcame.",
+        "Where do you see yourself in 5 years?"
+      ],
+      technical: [
+        "Explain a recent technical project you worked on.",
+        "How do you keep your technical skills up to date?",
+        "Describe a time you solved a difficult bug.",
+        "What programming languages are you most comfortable with?",
+        "How do you approach learning a new technology?"
+      ],
+      hr: [
+        "How do you handle conflict at work?",
+        "Describe your ideal work environment.",
+        "How do you prioritize your tasks?",
+        "Tell me about a time you worked in a team.",
+        "What motivates you at work?"
+      ]
+    };
+
+    let currentType = "general";
+    let currentIndex = 0;
+    let answers = [];
+    let candidate = "";
+
+    document.getElementById('startInterviewBtn').onclick = function() {
+      currentType = document.getElementById('interviewType').value;
+      candidate = document.getElementById('candidateName').value.trim() || "Candidate";
+      currentIndex = 0;
+      answers = [];
+      document.getElementById('interviewPanel').style.display = '';
+      document.getElementById('interviewResult').style.display = 'none';
+      document.getElementById('interviewQuestion').textContent = questions[currentType][currentIndex];
+      document.getElementById('questionNumber').textContent = currentIndex + 1;
+      document.getElementById('interviewAnswer').value = '';
+      document.getElementById('answerFeedback').style.display = 'none';
+      updateProgressBar();
+      window.scrollTo({top: document.querySelector('main').offsetTop, behavior: 'smooth'});
+    };
+
+    document.getElementById('nextQuestionBtn').onclick = function() {
+      saveAnswer();
+      currentIndex++;
+      if (currentIndex < questions[currentType].length) {
+        document.getElementById('interviewQuestion').textContent = questions[currentType][currentIndex];
+        document.getElementById('questionNumber').textContent = currentIndex + 1;
+        document.getElementById('interviewAnswer').value = '';
+        document.getElementById('answerFeedback').style.display = 'none';
+        updateProgressBar();
+      } else {
+        showSummary();
+      }
+    };
+
+    document.getElementById('finishInterviewBtn').onclick = function() {
+      saveAnswer();
+      showSummary();
+    };
+
+    function saveAnswer() {
+      const ans = document.getElementById('interviewAnswer').value.trim();
+      answers[currentIndex] = ans;
+      // Simple feedback (for demo)
+      let feedback = "";
+      if (!ans) {
+        feedback = "Try to provide a detailed answer.";
+      } else if (ans.length < 30) {
+        feedback = "Your answer is a bit short. Try to elaborate more.";
+      } else {
+        feedback = "Good answer! You provided enough detail.";
+      }
+      const feedbackDiv = document.getElementById('answerFeedback');
+      feedbackDiv.textContent = feedback;
+      feedbackDiv.style.display = 'block';
+    }
+
+    function showSummary() {
+      document.getElementById('interviewPanel').style.display = 'none';
+      document.getElementById('interviewResult').style.display = '';
+      let summary = `<strong>${candidate}, here is your interview summary:</strong><ul>`;
+      questions[currentType].forEach((q, i) => {
+        summary += `<li><b>Q${i+1}:</b> ${q}<br><b>Your answer:</b> ${answers[i] ? answers[i] : "<em>No answer provided</em>"}</li>`;
+      });
+      summary += "</ul>";
+      document.getElementById('interviewSummary').innerHTML = summary;
+      window.scrollTo({top: document.querySelector('main').offsetTop, behavior: 'smooth'});
+    }
+
+    function updateProgressBar() {
+      const percent = ((currentIndex) / questions[currentType].length) * 100;
+      document.getElementById('progressBar').style.width = percent + "%";
+    }
+  </script>
+</body>
+</html>
